@@ -1,0 +1,27 @@
+<div class="wishlist-container">
+  <h2>My Wishlist</h2>
+
+  @if ((wishlistItems$ | async); as items) {
+    <div class="wishlist-grid">
+      @for (product of items; track product) {
+        <div class="product-card">
+          <img [src]="product.imageUrl" [alt]="product.name" class="product-image">
+          <div class="product-info">
+            <h3>{{ product.name }}</h3>
+            <p class="price">\${{ product.price }}</p>
+            <div class="actions">
+              <button (click)="addToCart(product)" class="btn btn-primary">Move to Cart</button>
+              <button (click)="removeFromWishlist(product.id)" class="btn btn-danger">Remove</button>
+            </div>
+          </div>
+        </div>
+      }
+      @if (items.length === 0) {
+        <div class="empty-wishlist">
+          <p>Your wishlist is empty.</p>
+          <a routerLink="/products" class="btn-shop">Browse Products</a>
+        </div>
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,37 @@
+<div class="product-list-container">
+  <h2>Products</h2>
+
+  @if (loading$ | async) {
+    <div class="loading">
+      Loading products...
+    </div>
+  }
+
+  @if (error$ | async; as error) {
+    <div class="error">
+      Error: {{ error }}
+    </div>
+  }
+
+  @if ((loading$ | async) === false) {
+    <div class="product-grid">
+      @for (product of products$ | async; track product.id) {
+        <div class="product-card">
+          <img [src]="product.imageUrl" [alt]="product.name" class="product-image">
+          <div class="product-info">
+            <h3>{{ product.name }}</h3>
+            <p class="price">${{ product.price }}</p>
+            <div class="rating">
+              Rating: {{ product.rating }} / 5
+            </div>
+            <div class="actions">
+              <button (click)="addToCart(product)" class="btn btn-primary">Add to Cart</button>
+              <button (click)="addToWishlist(product)" class="btn btn-secondary">Wishlist</button>
+              <a [routerLink]="['/products', product.id]" class="btn btn-outline">Details</a>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

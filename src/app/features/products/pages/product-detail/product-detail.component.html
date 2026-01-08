@@ -1,0 +1,26 @@
+@if (product$ | async; as product) {
+  <div class="product-detail-container">
+    <div class="product-detail-card">
+      <div class="image-section">
+        <img [src]="product.imageUrl" [alt]="product.name">
+      </div>
+      <div class="info-section">
+        <h1>{{ product.name }}</h1>
+        <p class="price">\${{ product.price }}</p>
+        <div class="rating">Rating: {{ product.rating }} / 5</div>
+        <p class="description">{{ product.description }}</p>
+        <div class="actions">
+          <button (click)="addToCart(product)" class="btn btn-primary">Add to Cart</button>
+          <button (click)="addToWishlist(product)" class="btn btn-secondary">Add to Wishlist</button>
+          <a routerLink="/products" class="btn btn-outline">Back to Products</a>
+        </div>
+      </div>
+    </div>
+  </div>
+} @else {
+  <div class="not-found">
+    <h2>Product not found</h2>
+    <a routerLink="/products">Back to Products</a>
+  </div>
+}
+
